@@ -19,24 +19,5 @@ Input-related improvements for raw mouse handling.
 ### Other Extended Features
 
 - [[Console]]
-- Full GSC loading support
-- GSC override support for replacing stock scripts
-
-#### GSC Override Helper
-
-To override stock scripts, create a `consolation` folder inside your game directory.
-
-Inside that folder, follow the same path structure as the original game scripts you want to replace.
-
-Example:
-
-If you want to override the stock Conflict gametype script, create:
-
-`consolation/maps/mp/gametypes/dm.gsc`
-
-This lets you make a custom FFA-style Conflict mode by replacing or extending the stock `dm.gsc` behavior through the mod loader path.
-
-Example showcase:
-
-[Custom Gun Game example by replacing `dm.gsc`](https://www.youtube.com/watch?v=0Zu-5G9qdcg)
+- [[GSC Loading And Overrides]]
 

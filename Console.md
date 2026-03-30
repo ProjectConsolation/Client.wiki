@@ -29,6 +29,8 @@ Project: Consolation includes a custom in-game console overlay with its own rend
 - `Backspace` / `Delete`: edit the current line
 - Hold `Backspace`: repeat delete
 - `Ctrl + Backspace`: clear the current input line
+- `Ctrl + A`: select the current input line
+- `Ctrl + C`: copy the selected input text
 - `Ctrl + V`: paste clipboard text
 - `Ctrl + L`: clear console output
 
@@ -40,6 +42,7 @@ Project: Consolation includes a custom in-game console overlay with its own rend
 - Single-dvar details for current value, default value, description, and domain
 - Scrollable full-console match list for large autocomplete results
 - Output mirrored through the game's console print path
+- Basic clipboard editing support for the input line
 
 ## Notes
 
