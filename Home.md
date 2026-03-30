@@ -48,6 +48,8 @@ Examples:
 
 - [STAR WARS: The Clone Wars - Republic Heroes](https://store.steampowered.com/app/32420/STAR_WARS_The_Clone_Wars__Republic_Heroes/)
 - [The Club](https://store.steampowered.com/app/10460/The_Club/)
+- [FlatOut: Ultimate Carnage](https://store.steampowered.com/app/12360/FlatOut_Ultimate_Carnage/)
+- [Fallout 3](https://store.steampowered.com/app/22300/Fallout_3/)
 
 If you do not want to pay full price for those titles, they are often available from key resellers for much less.
 
@@ -63,6 +65,8 @@ Availability and legality can vary by region, so use your own judgment and follo
 
 The most commonly recommended source is MyAbandonWare because it offers multiple regional versions and also lists a reputable repack.
 
+At the moment, only the English version is confirmed to work properly with Project: Consolation.
+
 - [MyAbandonWare: 007 - Quantum of Solace](https://www.myabandonware.com/game/007-quantum-of-solace-ev4)
 
 ## Games for Windows - LIVE
@@ -72,3 +76,5 @@ You should install Games for Windows - LIVE separately using an up-to-date packa
 The recommended source is:
 
 - [PCGamingWiki Community: Microsoft Games for Windows - LIVE](https://community.pcgamingwiki.com/files/file/1012-microsoft-games-for-windows-live/)
+
+Keep in mind that the newest available Games for Windows - LIVE package may not work properly with Project: Consolation in the future, depending on how compatibility evolves.
