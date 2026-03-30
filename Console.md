@@ -2,6 +2,12 @@
 
 Project: Consolation includes a custom in-game console overlay with its own rendering, input handling, history, scrolling, autocomplete, and full-console mode.
 
+## Example
+
+The screenshot below shows the custom in-game console overlay:
+
+![Console example](assets/console/console.png)
+
 ## Main Keys
 
 - `F1`, `\`, `< >`: open or close the small console

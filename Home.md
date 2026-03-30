@@ -1,5 +1,9 @@
 # Project: Consolation
 
+<p align="center">
+  <img src="assets/consolation.png" alt="Project: Consolation" />
+</p>
+
 Project: Consolation is an experimental enhancement project for the PC version of *007: Quantum of Solace* multiplayer.
 
 Its goal is to improve, extend, and modernize the stock PC experience while keeping the original game intact at its core. This includes engine patches, gameplay fixes, unlocked and adjusted dvars, custom scripting support, console work, UI improvements, and quality-of-life features for both players and modders.

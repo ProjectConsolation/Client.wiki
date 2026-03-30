@@ -22,4 +22,4 @@ One use for this is making a custom FFA-style Conflict variant by replacing `dm.
 
 Example showcase:
 
-[Custom Gun Game example by replacing `dm.gsc`](https://www.youtube.com/watch?v=0Zu-5G9qdcg)
+[![Custom Gun Game example by replacing `dm.gsc`](https://img.youtube.com/vi/0Zu-5G9qdcg/hqdefault.jpg)](https://www.youtube.com/watch?v=0Zu-5G9qdcg)

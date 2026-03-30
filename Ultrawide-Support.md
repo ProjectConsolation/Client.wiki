@@ -10,6 +10,14 @@ This feature is still experimental.
 
 Because of that, some menus, UI elements, crosshairs, transitions, or other visual details may still behave inconsistently depending on the selected resolution and when the renderer is restarted.
 
+Menus also currently seem a little broken in some cases, even when the in-game view itself is working correctly.
+
+## Example
+
+The screenshot below shows an example of ultrawide gameplay with the current experimental support:
+
+![Ultrawide gameplay example](assets/ultrawide/ultrawide.png)
+
 ## Commands
 
 - `setcustomres <width>x<height>`
