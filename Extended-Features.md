@@ -19,5 +19,4 @@ Input-related improvements for raw mouse handling.
 ### Other Extended Features
 
 - [[Console]]
-- [[GSC Loading And Overrides]]
 

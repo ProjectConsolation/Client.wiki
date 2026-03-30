@@ -1,3 +1,9 @@
 - [[Home]]
-- [[Extended Features]]
-- [[GSC Loading And Overrides]]
+- Extended Features
+  - [[Extended Features]]
+  - [[Console]]
+  - [[Patched Dvars]]
+  - [[Patched Raw Input]]
+  - [[Ultrawide Support]]
+- GSC
+  - [[GSC Loading And Overrides]]
