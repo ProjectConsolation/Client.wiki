@@ -21,5 +21,5 @@ Some features are unfinished, unstable, or actively being reworked. Nightly buil
 
 ## Pages
 
-- [Extended Features](./Extended-Features.md)
-- [Console](./Console.md)
+- [[Extended Features]]
+- [[Console]]

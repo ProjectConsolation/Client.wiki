@@ -4,5 +4,5 @@ This section documents custom features added by Project: Consolation beyond the 
 
 ## Features
 
-- [Console](./Console.md)
+- [[Console]]
 
