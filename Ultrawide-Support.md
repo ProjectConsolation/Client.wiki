@@ -1,4 +1,4 @@
-# Ultrawide Support
+﻿# Ultrawide Support
 
 Project: Consolation includes experimental ultrawide support for custom aspect ratios and custom render resolutions in *007: Quantum of Solace* multiplayer.
 
@@ -21,7 +21,7 @@ The screenshot below shows an example of ultrawide gameplay with the current exp
 ## Commands
 
 - `setcustomres <width>x<height>`
-- `clearcustomres`
+- `resetcustomres`
 - `dumpultrawide`
 
 Example:
@@ -31,14 +31,14 @@ Example:
 ## Notes
 
 - `setcustomres` applies a custom resolution, updates the custom ultrawide aspect ratio, and restarts the renderer.
-- `clearcustomres` disables the ultrawide override and returns the game to the default custom-resolution path.
+- `resetcustomres` disables the ultrawide override and returns the game to the default custom-resolution path.
 - `dumpultrawide` prints the live ultrawide state for debugging.
 
 ## How To Disable Ultrawide
 
 Run:
 
-`clearcustomres`
+`resetcustomres`
 
 This disables the ultrawide override and restarts the renderer so the game returns to its normal behavior.
 
@@ -46,4 +46,4 @@ This disables the ultrawide override and restarts the renderer so the game retur
 
 If the game starts stretched, menus look wrong, or the in-game view does not update correctly after startup, run `setcustomres` again after the game has fully loaded or after joining a match.
 
-If that does not help, return to a normal setup with `clearcustomres` and try a different ultrawide resolution later.
+If that does not help, return to a normal setup with `resetcustomres` and try a different ultrawide resolution later.

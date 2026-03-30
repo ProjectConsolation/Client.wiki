@@ -36,7 +36,7 @@ The screenshot below shows the custom in-game console overlay:
 - Hold `Backspace`: repeat delete
 - `Ctrl + Backspace`: clear the current input line
 - `Ctrl + A`: select the current input line
-- `Ctrl + C`: copy the selected input text
+- `Shift + Ctrl + C`: copy the selected input text
 - `Ctrl + V`: paste clipboard text
 - `Ctrl + L`: clear console output
 
@@ -55,4 +55,5 @@ The screenshot below shows the custom in-game console overlay:
 - The custom console installs its hooks lazily after the real game window exists to avoid startup crashes.
 - `Shift + Tab` is intended for normal output viewing.
 - `Ctrl + Shift + Tab` is intended for a larger fullscreen-style console view.
+- Copy uses `Shift + Ctrl + C` instead of plain `Ctrl + C` so the console does not take over the normal system shortcut. During development this made it much easier to keep clipboard-based screenshots and other normal desktop copy flows working.
 

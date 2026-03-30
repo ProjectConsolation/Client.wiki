@@ -33,9 +33,12 @@ Some features are unfinished, unstable, or actively being reworked. Nightly buil
 
 Includes:
 
+- [[Bots]]
 - [[Console]]
+- [[Command Utilities]]
 - [[Patched Dvars]]
 - [[Patched Raw Input]]
+- [[Profile Config Tools]]
 - [[Ultrawide Support]]
 
 ### GSC
