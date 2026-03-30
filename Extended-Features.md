@@ -36,3 +36,7 @@ If you want to override the stock Conflict gametype script, create:
 
 This lets you make a custom FFA-style Conflict mode by replacing or extending the stock `dm.gsc` behavior through the mod loader path.
 
+Example showcase:
+
+[Custom Gun Game example by replacing `dm.gsc`](https://www.youtube.com/watch?v=0Zu-5G9qdcg)
+
