@@ -1,5 +1,4 @@
 - [[Home]]
 - [[Extended Features]]
 - [[Console]]
-- [[Ultrawide Support]]
 - [[Patched Raw Input]]

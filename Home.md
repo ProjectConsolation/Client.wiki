@@ -23,4 +23,3 @@ Some features are unfinished, unstable, or actively being reworked. Nightly buil
 
 - [[Extended Features]]
 - [[Console]]
-- [[Ultrawide Support]]
