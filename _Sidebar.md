@@ -1,5 +1,3 @@
 - [[Home]]
 - [[Extended Features]]
-- [[Console]]
 - [[GSC Loading And Overrides]]
-- [[Patched Raw Input]]
