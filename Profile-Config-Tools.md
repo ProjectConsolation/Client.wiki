@@ -33,7 +33,31 @@ This is helpful if repeated saves or manual edits have left the file noisy or in
 ## Notes
 
 - These commands are mostly for advanced users, testing, and troubleshooting.
-- The custom runtime config currently lives in the shared `players` config area at `%AppData%/Activision/Quantum of Solace/players` rather than inside a profile-specific folder.
-- Project: Consolation primarily works with `consolation_mp.cfg` in that shared `players` folder.
+- The active custom runtime config now lives in the profile-specific AppData path at `%AppData%/Activision/Quantum of Solace/players/<profile>/consolation_mp.cfg`.
 - Runtime-only values that should not persist between launches may be stripped during cleanup to avoid bad startup state.
 - Some commands may be duplicated with case insensitivity, this is being worked on to fix it.
+
+## Portable Override (Advanced)
+
+Project: Consolation can also mirror the custom config to a portable override under the game install folder.
+
+Portable override path:
+
+- `consolation/players/<profile>/consolation_mp.cfg`
+
+Example:
+
+- `C:\Program Files (x86)\Activision\Quantum of Solace(TM)\consolation\players\Default\consolation_mp.cfg`
+
+How it works:
+
+- AppData remains the live runtime config location.
+- If the portable profile folder already exists, Project: Consolation will import the portable `consolation_mp.cfg` into the AppData runtime config on startup.
+- On a clean shutdown, the current runtime config is mirrored back to the portable file.
+
+Important:
+
+- This is meant for advanced users only.
+- It is not recommended as the default setup.
+- If the game is installed under `Program Files`, Windows permissions may block writes to the portable file unless your setup allows it.
+- If the portable override cannot be written, the AppData config remains the safe/default path.
