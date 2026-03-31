@@ -10,12 +10,6 @@ Project: Consolation unlocks, restores, adjusts, or adds several dvars that are 
 
 ## Writable Or Saved Stock Dvars
 
-### `sv_cheats`
-
-Cheat-protected in stock behavior, but writable in Project: Consolation.
-
-This is mainly useful for testing, debugging, and development workflows that rely on cheat-gated commands or features.
-
 ### `r_fullscreen`
 
 Made saved and writable so fullscreen behavior can be controlled more reliably and does not get forced back as aggressively by the stock game.
@@ -115,6 +109,12 @@ Adjusts the extra-large UI font scale.
 Saved float dvar with a default of `0.5` and a range of `0` to `1`.
 
 Adjusts the size of overhead player names.
+
+### `cg_drawVersion`
+
+Saved boolean dvar added by Project: Consolation.
+
+Draws the build version string in the bottom-right corner.
 
 ### `cg_debugInfoCornerOffset`
 

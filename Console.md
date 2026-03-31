@@ -2,6 +2,12 @@
 
 Project: Consolation includes a custom in-game console overlay with its own rendering, input handling, history, scrolling, autocomplete, and full-console mode.
 
+## Credits
+
+The in-game console recreation was ported from the AlterWare / XLabs / momo5502 style in-game console work and then adapted for *007: Quantum of Solace*:
+
+- [AlterWare IW6 console implementation](https://git.alterware.dev/alterware/iw6-mod/src/branch/master/src/client/component/game_console.cpp)
+
 ## Example
 
 The screenshot below shows the custom in-game console overlay:
@@ -52,6 +58,7 @@ The screenshot below shows the custom in-game console overlay:
 
 ## Notes
 
+- This console was simple to port over nearly 1:1 compared to the original IW6 implementation, then adjusted for this game's renderer, input, and dvar environment.
 - The custom console installs its hooks lazily after the real game window exists to avoid startup crashes.
 - `Shift + Tab` is intended for normal output viewing.
 - `Ctrl + Shift + Tab` is intended for a larger fullscreen-style console view.
