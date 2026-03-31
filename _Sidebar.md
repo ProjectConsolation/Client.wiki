@@ -3,7 +3,7 @@
   - [[Extended Features]]
   - [[Bots]]
   - [[Console]]
-  - [[Command Utilities]]
+  - [[Commands]]
   - [[Patched Dvars]]
   - [[Patched Raw Input]]
   - [[Profile Config Tools]]

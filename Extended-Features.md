@@ -24,9 +24,9 @@ Input-related improvements for raw mouse handling.
 
 Utility commands for converting, deduping, and locating the active Project: Consolation config.
 
-### [[Command Utilities]]
+### [[Commands]]
 
-Advanced helper commands such as `listassetpool`, plus the unfinished `commandDump` command for rough inspection work.
+Advanced helper commands such as `addbot`, `listassetpool`, `dvarDump`, and `commandDump`.
 
 ### Other Extended Features
 

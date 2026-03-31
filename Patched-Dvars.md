@@ -78,6 +78,8 @@ Saved boolean dvar.
 
 Enables raw mouse input handling.
 
+See also: [[Patched Raw Input]]
+
 ### `r_borderless`
 
 Saved boolean dvar added by Project: Consolation.
