@@ -50,18 +50,7 @@ Includes:
 
 ## How Do I Obtain The Game?
 
-When Games for Windows - LIVE launched, some games used a legacy activation model. Those keys were sometimes reusable across multiple titles that used the same legacy method.
-
-Because of that, some still-listed older Games for Windows - LIVE titles are sometimes used by players to obtain a compatible key.
-
-Examples:
-
-- [STAR WARS: The Clone Wars - Republic Heroes](https://store.steampowered.com/app/32420/STAR_WARS_The_Clone_Wars__Republic_Heroes/)
-- [The Club](https://store.steampowered.com/app/10460/The_Club/)
-- [FlatOut: Ultimate Carnage](https://store.steampowered.com/app/12360/FlatOut_Ultimate_Carnage/)
-- [Fallout 3](https://store.steampowered.com/app/22300/Fallout_3/)
-
-If you do not want to pay full price for those titles, they are often available from key resellers for much less.
+Obtain **007: Quantum of Solace** from **MyAbandonware**.
 
 ## Quantum of Solace On PC
 
@@ -73,7 +62,7 @@ Availability and legality can vary by region, so use your own judgment and follo
 
 ## Recommended Source
 
-The most commonly recommended source is MyAbandonWare.
+The most commonly recommended source is MyAbandonWare because it hosts the **English/French build** that works with Project: Consolation and also hosts the **1.1 patch** you need to install.
 
 At the moment, only the **English/French 1.1** release is supported right now.
 
@@ -85,6 +74,12 @@ Unsupported setups currently include:
 - other regional releases
 - unpatched `1.0`
 - other game versions
+
+Games for Windows - LIVE keys are also often given away in our Discord:
+
+- [Project: Consolation Discord](https://discord.gg/XSrTvXJcsw)
+
+Work is also being done to remove the long-term need for keys entirely, but that is not ready yet.
 
 ## How Do I Install And Launch It?
 
