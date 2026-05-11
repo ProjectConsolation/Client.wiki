@@ -59,6 +59,7 @@ The screenshot below shows the custom in-game console overlay:
 - Startup history capture so early log output is visible after the console opens
 - Input history snapshot and restore so browsing old lines does not destroy what you were typing
 - Basic clipboard editing support for the input line
+- Current boot messages, including startup and profile-related log lines, now show up in the console history once the overlay is ready
 
 ## Notes
 

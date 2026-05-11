@@ -32,7 +32,7 @@ Example:
 
 - `setcustomres` applies a custom resolution, updates the custom ultrawide aspect ratio, and restarts the renderer.
 - `resetcustomres` disables the ultrawide override and returns the game to the default custom-resolution path.
-- `dumpultrawide` prints the live ultrawide state for debugging.
+- `dumpultrawide` prints the live ultrawide state for inspection when the feature is enabled again.
 
 ## How To Disable Ultrawide
 

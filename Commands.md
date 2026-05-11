@@ -16,3 +16,4 @@ Project: Consolation includes a small set of utility and gameplay-support comman
 - If you provide a filename to `dvarDump` or `commandDump`, `.txt` is added automatically if needed.
 - `commandDump` is still rough and may produce mangled or incomplete results in some cases.
 - `listassetpool` can also be run without arguments to print the available pool numbers and asset type names.
+- These commands are intended for normal tooling and content inspection, not for internal debug-only tests.

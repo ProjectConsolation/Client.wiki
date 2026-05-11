@@ -194,6 +194,12 @@ Saved boolean dvar added by Project: Consolation.
 
 When used with windowed mode, this removes the normal window border.
 
+## Status Note
+
+Some features that tie into these dvars are still experimental, commented out, or under active rework.
+
+Controller support is currently commented out in the build, ultrawide support is currently disabled, and profile config support remains experimental but available.
+
 ## UI And Presentation Dvars
 
 ### `ui_smallFont`
