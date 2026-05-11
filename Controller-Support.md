@@ -6,9 +6,9 @@ Project: Consolation includes a native controller support path for the PC versio
 
 The controller work exists in the codebase, but the active hook path is disabled for now while the newer QoS port is still being stabilized.
 
-If you revert to one of the earlier commits that mentioned full controller support, you can get controller input working again. That older path is usable, but it feels more digital than truly analog:
+If you revert to one of the first commits that mentioned full controller support, you can get controller input working again. That older path is usable, but it feels more digital than truly analog:
 
-- small stick movement often ramps into full speed faster than it should
+- small stick movement often ramps you straight into full speed instead of scaling gradually
 - the left stick behaves more like a strong directional push than a smooth analog deflection
 - menu and gameplay input work, but the response curve is not yet 1:1 with a polished console-style controller implementation
 
