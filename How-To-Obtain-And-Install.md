@@ -6,7 +6,27 @@ Obtain **007: Quantum of Solace** from **MyAbandonware**.
 
 This is currently the recommended source because it hosts the **English/French build** that works with Project: Consolation and also hosts the **1.1 patch** you need to install.
 
+When Games for Windows - LIVE launched, many of the early games that used the platform relied on a legacy activation system. Those older titles can be useful reference points when researching compatibility, so the PCGamingWiki list of GFWL-era games is a good preservation reference.
+
 Only the **English/French 1.1** release is supported right now.
+
+Legacy activation is the older GFWL key system used by some of the first games on the platform. Those keys can often be redeemed multiple times, and in some cases can also work across other games that still accept the Legacy method.
+
+Some legacy titles are still listed digitally, but the pool is small and they tend to disappear quickly. They are also commonly sold through key marketplaces and second-hand listings.
+
+The commonly referenced GFWL Legacy titles are:
+
+- Batman: Arkham Asylum
+- Batman: Arkham City
+- BioShock 2
+- Dark Souls: Prepare to Die Edition
+- Dead Rising 2
+- Dead Rising 2: Off the Record
+- DiRT 3
+- Resident Evil 5
+- Super Street Fighter IV: Arcade Edition
+
+If you are checking other GFWL-era titles, the PCGamingWiki GFWL list is the best preservation reference for whether a game uses the same legacy activation style.
 
 Unsupported setups currently include:
 
@@ -28,6 +48,10 @@ Work is also being done to remove the long-term need for keys entirely, but that
 That means people usually end up getting the game through second-hand copies, key resellers, or abandonware archives rather than through an official current storefront.
 
 Availability and legality can vary by region, so use your own judgment and follow local rules.
+
+If you are using a preserved copy, check that the install directory is clean and does not already contain unexpected modified runtime files from another package. For online play, Project: Consolation expects the normal GFWL multiplayer path rather than a pre-modded or pre-patched runtime.
+
+It should be noted that some abandonware releases may already include an `xlive.dll` in the game folder. Delete it before playing online, since that file is almost always part of a crack or offline-only workaround. Project: Consolation currently uses the original GFWL multiplayer path, so a bundled `xlive.dll` can break or bypass the expected online flow.
 
 ## Games for Windows - LIVE
 
