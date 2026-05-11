@@ -1,28 +1,28 @@
 # Controller Support
 
-Project: Consolation currently includes basic XInput controller support for the PC version of *007: Quantum of Solace*.
+Project: Consolation includes a native controller support path for the PC version of *007: Quantum of Solace*, but the current implementation is unstable and is currently commented out in the build.
 
-This feature is still experimental and is being actively improved.
+## Current Status
 
-## Current State
+The controller work exists in the codebase, but the active hook path is disabled for now while the newer QoS port is still being stabilized.
 
-The current implementation supports:
+If you revert to one of the earlier commits that mentioned full controller support, you can get controller input working again. That older path is usable, but it feels more digital than truly analog:
 
-- basic menu navigation
-- native analog movement
-- native analog look
-- basic gameplay button support
+- small stick movement often ramps into full speed faster than it should
+- the left stick behaves more like a strong directional push than a smooth analog deflection
+- menu and gameplay input work, but the response curve is not yet 1:1 with a polished console-style controller implementation
 
-At the moment, controller behavior is mainly adjusted through dvars rather than through a full controller options menu or a complete in-game remapping workflow.
+That makes it good enough for testing and reference, but not yet the final controller feel we want long-term.
 
-## Current Tuning
+## Why It Is Disabled
 
-The main controller tuning dvars currently available are:
+The current build keeps the controller path commented out because the newer integration still needs cleanup before it can be enabled safely by default.
+
+## Tuning
+
+The most relevant tuning dvars are:
 
 - `gpad_enabled`
-- `gpad_present`
-- `gpad_in_use`
-- `gpad_debug`
 - `gpad_stick_deadzone_min`
 - `gpad_stick_deadzone_max`
 - `gpad_button_deadzone`
@@ -33,20 +33,8 @@ The main controller tuning dvars currently available are:
 
 See also: [[Patched Dvars]]
 
-## Important Note
+## Notes
 
-Right now, controller support should be thought of as basic support.
-
-It works well enough for playtesting and normal use, but it is not yet a full replacement for a finished console-style controller system.
-
-In particular:
-
-- tuning is currently done through dvars
-- not every controller feature is fully exposed through UI yet
-- the implementation is still being refined for long-term stability and accuracy
-
-## What Is Coming Later
-
-Fuller controller support is planned.
-
-That includes better polish, better configuration flow, and more complete support beyond the current dvar-driven tuning approach.
+- The current implementation is still experimental.
+- The old controller path is useful as a reference point if you need to compare behavior or recover a working baseline.
+- The eventual goal is smoother analog movement and a more accurate gamepad feel rather than the current near-digital response.

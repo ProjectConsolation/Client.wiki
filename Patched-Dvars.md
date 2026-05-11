@@ -16,7 +16,7 @@ Project: Consolation unlocks, restores, adjusts, or adds several dvars that are 
 | `cg_fov` | Saved float dvar. Controls the field of view angle in degrees. | Default: `65`, Range: `0` to `160` |
 | `cg_fovScale` | Saved float dvar. Applies a multiplier to the base field of view. | Default: `1`, Range: `0` to `2` |
 | `r_lodScale` | Saved float dvar. Adjusts level-of-detail distance. Higher values can keep more detail visible at range. | Default: `0`, Range: `0` to `3` |
-| `input_viewSensitivity` | Saved float dvar. Controls mouse sensitivity. | Default: `1.0`, Range: `0.01` to `30.0` |
+| `input_viewSensitivity` | Saved float dvar. Controls mouse sensitivity and also serves as the base sensitivity input for gamepad look tuning. | Default: `1.0`, Range: `0.01` to `30.0` |
 | `m_rawInput` | Saved boolean dvar. Enables raw mouse input handling. See also: [[Patched Raw Input]] | Boolean |
 | `r_borderless` | Saved boolean dvar added by Project: Consolation. When used with windowed mode, this removes the normal window border. | Boolean |
 | `ui_smallFont` | Saved float dvar. Adjusts the small UI font scale. | Range: `0` to `1` |
@@ -99,7 +99,7 @@ Saved float dvar with a default of `1.0` and a range of `0.01` to `30.0`.
 
 Controls mouse sensitivity.
 
-Project: Consolation's native gamepad look code currently also uses this dvar as the base sensitivity value for right-stick turning.
+Project: Consolation's native gamepad look code also uses this dvar as the base sensitivity value for right-stick turning.
 
 ### `m_rawInput`
 
@@ -113,7 +113,7 @@ See also: [[Patched Raw Input]]
 
 Saved boolean dvar added by Project: Consolation.
 
-Enables XInput gamepad support.
+Enables XInput gamepad support when the controller path is enabled.
 
 ### `gpad_present`
 
@@ -132,6 +132,8 @@ Becomes true when recent controller input is being detected.
 Runtime boolean dvar added by Project: Consolation.
 
 Prints controller state debug information to the console.
+
+The controller support page documents the current status of the active controller path, including when it is commented out in the build.
 
 ### `gpad_stick_deadzone_min`
 

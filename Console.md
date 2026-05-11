@@ -2,6 +2,8 @@
 
 Project: Consolation includes a custom in-game console overlay with its own rendering, input handling, history, scrolling, autocomplete, and full-console mode.
 
+The console now also captures early boot output so startup history is visible once the overlay becomes available.
+
 ## Credits
 
 The in-game console reimplementation was ported from the AlterWare / XLabs / momo5502 style in-game console work and then adapted for *007: Quantum of Solace*:
@@ -54,6 +56,8 @@ The screenshot below shows the custom in-game console overlay:
 - Single-dvar details for current value, default value, description, and domain
 - Scrollable full-console match list for large autocomplete results
 - Output mirrored through the game's console print path
+- Startup history capture so early log output is visible after the console opens
+- Input history snapshot and restore so browsing old lines does not destroy what you were typing
 - Basic clipboard editing support for the input line
 
 ## Notes
@@ -63,4 +67,3 @@ The screenshot below shows the custom in-game console overlay:
 - `Shift + Tab` is intended for normal output viewing.
 - `Ctrl + Shift + Tab` is intended for a larger fullscreen-style console view.
 - Copy uses `Shift + Ctrl + C` instead of plain `Ctrl + C` so the console does not take over the normal system shortcut. During development this made it much easier to keep clipboard-based screenshots and other normal desktop copy flows working.
-

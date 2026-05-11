@@ -3,6 +3,7 @@
   - [[Extended Features]]
   - [[Bots]]
   - [[Controller Support]]
+  - [[Crash Debugging]]
   - [[Console]]
   - [[Commands]]
   - [[Patched Dvars]]

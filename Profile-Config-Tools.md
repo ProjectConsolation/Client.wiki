@@ -4,6 +4,8 @@ Project: Consolation includes a few helper commands for working with the game's 
 
 These are mainly useful for debugging, recovery, and converting the stock encrypted profile config into the custom plaintext Project: Consolation config workflow.
 
+The profile-config workflow is experimental, but it is not disabled.
+
 ## Commands
 
 ### `profile_show_config_path`
@@ -36,6 +38,7 @@ This is helpful if repeated saves or manual edits have left the file noisy or in
 - The active custom runtime config now lives in the profile-specific AppData path at `%AppData%/Activision/Quantum of Solace/players/<profile>/consolation_mp.cfg`.
 - Runtime-only values that should not persist between launches may be stripped during cleanup to avoid bad startup state.
 - Some commands may be duplicated with case insensitivity, this is being worked on to fix it.
+- The feature is still evolving, but it remains available for use in current builds.
 
 ## Portable Override (Advanced)
 

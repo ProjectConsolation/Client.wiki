@@ -1,6 +1,6 @@
 # Commands
 
-Project: Consolation includes a small set of utility and debugging commands that are useful for advanced users, modders, and troubleshooting.
+Project: Consolation includes a small set of utility and gameplay-support commands that are useful for advanced users and modders.
 
 ## Commands
 
