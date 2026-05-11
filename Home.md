@@ -20,6 +20,14 @@ This project is still experimental.
 
 Some features are unfinished, unstable, or actively being reworked. Nightly builds and in-progress features should be treated as testing material, not polished releases.
 
+## Security
+
+Core RCE and packet-parsing risks in the QoS multiplayer path are being actively reviewed and patched.
+
+This includes hardening around compressed server messages, directive expansion, and party member-join handling. The goal is to reduce exposure to remote crashes and exploit-style traffic while keeping normal gameplay behavior intact.
+
+If you are testing a nightly build, please treat network-facing features as in-progress until the security pass is fully validated.
+
 ## What It Adds
 
 - Engine and gameplay patches
@@ -36,6 +44,7 @@ Some features are unfinished, unstable, or actively being reworked. Nightly buil
 Includes:
 
 - [[Bots]]
+- [[Controller Support]]
 - [[Console]]
 - [[Commands]]
 - [[Patched Dvars]]

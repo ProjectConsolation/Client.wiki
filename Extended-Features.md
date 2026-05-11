@@ -20,6 +20,10 @@ Documents stock dvars that have been unlocked or adjusted, as well as custom dva
 
 Input-related improvements for raw mouse handling.
 
+### [[Controller Support]]
+
+Experimental XInput controller support with current tuning exposed mainly through dvars.
+
 ### [[Profile Config Tools]]
 
 Utility commands for converting, deduping, and locating the active Project: Consolation config.

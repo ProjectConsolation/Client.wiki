@@ -2,6 +2,7 @@
 - Extended Features
   - [[Extended Features]]
   - [[Bots]]
+  - [[Controller Support]]
   - [[Console]]
   - [[Commands]]
   - [[Patched Dvars]]
