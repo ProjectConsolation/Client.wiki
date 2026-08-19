@@ -61,6 +61,10 @@ The recommended source is:
 
 - [PCGamingWiki Community: Microsoft Games for Windows - LIVE](https://community.pcgamingwiki.com/files/file/1012-microsoft-games-for-windows-live/)
 
+Install Games for Windows - LIVE on a clean game install before installing Project: Consolation.
+
+After installing Games for Windows - LIVE, launch the clean game once and log into Games for Windows - LIVE before copying any Project: Consolation nightly or release files into the game folder.
+
 Keep in mind that newer Games for Windows - LIVE packages may behave differently over time depending on compatibility changes.
 
 ## How Do I Install And Launch It?
@@ -74,6 +78,8 @@ The recommended install path is the default path:
 Then install the official **1.1 patch**.
 
 Patch `1.1` may not install correctly if the game is not installed in the default `C:\` location. To avoid path issues, the recommended setup is the default install path plus the official `1.1` patch.
+
+Before installing Project: Consolation, make sure Games for Windows - LIVE is installed and that you have already logged into Games for Windows - LIVE from the clean, unmodified game install.
 
 If you are using a nightly build or a release build:
 
