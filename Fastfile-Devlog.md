@@ -263,3 +263,17 @@ The sign uses eight bytes per layer vertex; two other decals use twelve. So
 swapping the techset alone can't fix these materials: the texture coordinates
 have to follow the layer too. I haven't applied that blindly to Canals, since I
 still need to preserve the base layer and work out the blending.
+### October 2: Looking Beyond Barge
+
+I added a conversion step that clones the vertices used by an overlay and moves
+its secondary UVs into the PC texture-coordinate field. It leaves the base
+vertices alone, so fixing one layer won't change another surface sharing them.
+The tests cover both verified record sizes, index remapping, and truncated data.
+This isn't switched on in the zone yet: the overlay still needs its own material
+and the right blend state.
+
+I also checked the other installed PC maps. Docks gave me 39 validated overlay
+material candidates, including concrete cracks, trash, and the oil-stain material
+I compared in Barge. Several other zones couldn't be parsed consistently by my
+current donor reader. I'm not treating those as verified donors until I fix that.
+There hasn't been another in-game improvement from this work yet.
