@@ -277,3 +277,14 @@ material candidates, including concrete cracks, trash, and the oil-stain materia
 I compared in Barge. Several other zones couldn't be parsed consistently by my
 current donor reader. I'm not treating those as verified donors until I fix that.
 There hasn't been another in-game improvement from this work yet.
+I now have a test zone using both Docks and Barge as donors. Seven Canals
+materials match native PC names and sampler definitions, including two window
+materials and the cracked-concrete decal. `gt_glass_window03` uses a different
+techset on PC, so I used that native material instead of trying another guessed
+fallback. I kept the previous zone as a backup before installing this candidate.
+
+The offline check validated 1,520 image links and 302 material-techset links with
+no invalid links. The converter tests pass 109 of 110 tests; the existing static-
+model layout expectation still fails. The layered overlays are not enabled yet,
+and I still need an in-game comparison before calling these material changes an
+improvement.
