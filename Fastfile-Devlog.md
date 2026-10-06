@@ -485,8 +485,10 @@ together. This is a huge milestone for getting the Xbox DLC running on PC.
 
 ![Canals rendering in the latest in-game test, with remaining pink artifacts](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-06-canals-milestone.png)
 
-I recorded a [Canals flythrough](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/videos/2026-10-06-canals-flythrough.mp4) to show
-the progress across the map, rather than just one good-looking angle.
+I recorded a Canals flythrough to show the progress across the map,
+rather than just one good-looking angle.
+
+https://github.com/user-attachments/assets/9d79a247-ac63-492f-bca2-f3e932ca61f5
 
 There are still pink lighting-looking patches in places, including the paving
 and parts of the buildings in this screenshot. I haven't confirmed their cause
