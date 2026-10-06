@@ -288,3 +288,215 @@ no invalid links. The converter tests pass 109 of 110 tests; the existing static
 model layout expectation still fails. The layered overlays are not enabled yet,
 and I still need an in-game comparison before calling these material changes an
 improvement.
+
+### October 2: Giving the Props Their Materials
+
+I found another fairly basic gap: the converter was writing the models' geometry,
+but binding every model surface to `white`. That meant getting the buildings to
+show up wasn't enough to make the props around them look right.
+
+I changed the model writer to use converted material handles where I have an
+exact PC techset and the required images. I also moved those dependencies ahead
+of the models in the zone, since the PC loader needs them to exist when it
+resolves the handles. I didn't use world techsets as guesses for model shaders.
+
+This candidate keeps 74 models, 207 supported rigid model surfaces, and all
+1,206 captured placements. It replaces the white fallback in 49 of the 234
+model-material slots. The other 185 still use the explicit fallback: many are
+shared references I haven't resolved, while others need unsupported techsets or
+geometry. Those omissions now appear in the conversion report instead of being
+hidden behind a successful zone load.
+
+I checked every serialized model record and placement handle, plus 1,662 image
+links and 351 material-techset links. None of those checks found an invalid link.
+The regression suite still has the same one static-model layout failure out of
+110 tests, so I am not calling the whole converter verified. I backed up the
+previous zone and installed this candidate; the visual result still needs a
+fresh map load.
+
+I also checked `cs_concfloor_clean01` against native PC zones. Its texture names
+and five material constants match, including the detail scale. That rules out
+one simple explanation for the floor artifacts, but not a bad normal-image
+conversion. The dark floor patterns, glass, and missing layered overlays remain
+separate unfinished work. This isn't a complete Canals conversion yet.
+
+### October 2: The Sky Was Only One Face
+
+My next test showed a badly stretched sky. The material diagnostic identified
+`sky_bog`, which turned out to be a useful clue: its image is a cubemap, but my
+image writer had been treating it as an ordinary 2D texture and keeping only
+the first face.
+
+I found the same `sp_bog_ft` image in PC Eco Hotel and Italia. After untiling all
+six Xbox faces, the full 196,608 bytes match the PC image exactly, including the
+face order. That is a much better basis for a fix than trying another sky techset.
+
+The converter now keeps all six faces and writes the native PC cubemap type,
+load flags, and no-picmip field. I added tests for capturing the faces, writing
+the PC image, and rejecting truncated faces or unverified cubemap mip layouts.
+The suite passes 112 of 113 tests, with the same existing world-layout failure.
+This still needs an in-game check before I can call the sky fixed.
+
+The emitted cubemap header, load definition, and all six faces now match native
+PC byte-for-byte. The model and material link audits still pass. I installed
+this combined candidate with another backup; the file hashes match, but the
+running map needs to be reloaded to use it.
+
+### October 2: The Sky Works, So Time to Search Everything
+
+My next in-game test confirmed the skybox works. The buildings still have those
+dark patterns, though, so I wanted to stop limiting the comparisons to Barge and
+Docks and search every installed PC zone in one batch.
+
+![The corrected Canals skybox, with the remaining wall artifacts visible](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-02-skybox-confirmed.png)
+
+I added a directory-wide donor audit for both images and materials. It checks
+texture dimensions, format, type, semantic, and complete mip or face sizes.
+If compatible PC copies disagree on their pixels, I leave that image alone.
+For a verified native normal image, I can keep the original PC encoding instead
+of running the Xbox normal conversion again.
+
+The singleplayer comparisons also exposed a bug in my donor reader: null
+script-string slots don't have a string after them. Consuming one shifted the
+manifest. Native PC aliases also use an aligned block-2 table address, not the
+unaligned position in the serialized bytes. Fixing those checks let me resolve
+Gettler's native glass and cobblestone materials, rather than just finding their
+names in the zone. Zones with inconsistent techset counts still get rejected.
+
+The batch finished with 55 fastfiles listed. I excluded the installed converted
+Canals and Barge zones, leaving 53 to inspect. I found 342 compatible native PC
+images and used 224 native material records. That includes
+`wc/cs_concfloor_clean01` from Construction Site and
+`wc/gt_glass_window02` and `wc/gt_cobble_stonegrnd_02_darker` from Gettler.
+The floor now gets the original PC `cs_concretefloor01_n` normal image rather
+than my Xbox normal conversion. Window glass also gets its native PC material
+state records, not just another guessed techset.
+
+Four conflicting images were the map-specific lightmaps. Their names are reused
+across maps, so copying them from another map would be wrong; I kept Canals'
+own data. Material validation rejected 26 zones with inconsistent techset root
+counts, although independently validated images from those zones could still
+be used. Another 40 material candidates needed techsets outside the current
+preload pool, so I kept those out too.
+
+I compared all 342 emitted native image records byte-for-byte with their donors.
+The working six-face skybox stayed intact. The link checks also passed for 351
+materials, 1,662 image references, all 74 models, and all 1,206 placements. The
+test suite passes 115 of 116 tests; the existing static-model layout expectation
+still fails. Model material coverage hasn't increased in this pass: 49 of 234
+slots are converted, with 185 explicit white fallbacks still to work through.
+
+I backed up the working skybox zone and installed the batch candidate. This is
+a much broader replacement of suspect texture and material data, but I still
+need an in-game reload before saying the floor or windows are fixed.
+
+### October 2: Glass Finally Works
+
+My latest in-game test confirmed the glass works after the native PC donor
+pass. I can see the window detail now instead of that flat, void-looking face.
+The skybox is still working too. Most of the rest of the map looks much the
+same, though, with plenty of bad texture and lighting patterns left to fix.
+
+![The window glass after the native PC donor pass](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-02-glass-confirmed.png)
+
+This makes me want to lean further on original PC materials wherever there is
+a verified counterpart. Having a material somewhere on disk isn't enough:
+its images and techsets need to be loaded, and the converted surface still
+needs to supply the vertex data that its shader expects. The current candidate
+already uses 224 native material records, so the remaining problems can't all
+be solved by swapping material names. Layered surfaces, lighting data, and the
+185 remaining model-material fallback slots are still on the list.
+
+If I had to put a number on it, I'd call this roughly 50% of the way to a visually
+complete Canals, not halfway through a predictable amount of work. Getting
+into the map, seeing textured geometry, water, sky, and now glass is real
+progress. Matching the original lighting and finishing props and layered
+materials could still take longer than the steps that got it loading.
+
+### Next: A Shared DLC Dependency Zone
+
+I'm considering a dedicated `common_dlc1.ff` for verified shared materials,
+images, and PC techsets. The idea is to preload that zone before a DLC map,
+then let the map resolve its external asset references against those loaded
+assets. That would be cleaner than treating a renamed whole PC map as a
+temporary render-asset donor.
+
+This is the next design step, not something I've finished yet. I need the
+complete dependency closure, including shader and vertex-declaration assets
+required by the techsets, and correct zone lifetime handling. Canals' world
+geometry, placements, visibility data, and map-specific lightmaps should stay
+in its own zone. Shared dependencies won't by themselves fix bad vertex data
+or layered-material conversion, but they should give me a more reliable base
+for removing the remaining material fallbacks.
+
+## October 5: Restoring the Current Test on My Other PC
+
+The scripts were current after pulling, but this PC's installed Canals and
+client DLL were still from September 26. The shared donor zone was missing
+too. I regenerated Canals with the current converter, Barge and Docks material
+donors, and the full native PC zone directory audit, excluding the converted
+Canals and Barge files. I left the flattened-culling and normal-slope probes off.
+
+The new file is 24,706,560 bytes. It retains the recorded October 2 coverage:
+342 native PC image matches, 224 native material records, 74 models, 207
+supported model surfaces, and 1,206 placements. Only 49 of the 234 model
+material slots are converted; 119 world surfaces still have incomplete texture
+dependencies. Matching those counts is not proof that the output is identical
+to the other PC or that the remaining visual problems are fixed.
+
+I checked the candidate's PC header, decompressed size, stream termination and
+padding. Docks provides 23 of its 25 distinct required techset names; the other
+two have validated inline roots in native `common_mp.ff`. I installed native
+Docks as the temporary `common_xenon.ff` donor after rebuilding the client,
+and copied the regenerated Canals into the game. Both installed copies passed
+SHA-256 comparison with their source files. The old Canals files are backed up
+under `tools/.work/backup-2026-10-05/`.
+
+Conversion reports now record content hashes for the converter, Xbox source,
+ordered material donors, audited directory inputs and output, along with the
+conversion options. That makes cross-PC differences traceable instead of
+relying on timestamps. All 117 converter tests pass after correcting the stale
+world-layout fixture and adding coverage for the provenance record. A fresh
+in-game test is still needed; this pass restores a current baseline rather
+than completing layered materials, lighting or the remaining model fallbacks.
+
+## October 6, 2026: Canals Finally Looks Like Canals
+
+One important clarification: the Canals fastfile I've used throughout the
+project up to this milestone is the prototype alpha version, not the released
+DLC map. It has been my conversion testbed; the flythrough below shows that
+prototype running on PC.
+
+Going forward, I'm using the actual released Xbox DLC files to build Camille
+Pack for PC. My goal is to bring Quantum of Solace's first DLC pack to PC as a
+proper installable release, not just redistribute the prototype test. Release
+conversion and gameplay validation are still underway, so this isn't a DLC
+completion announcement.
+
+When the DLC is finished, I'll add a start-to-completion timeline using the
+first relevant conversion commit and the verified completion commit from Git
+history. That will measure elapsed calendar time, not hours spent actively
+working. I'll include both commit IDs and dates so the calculation is traceable.
+
+The latest Canals test looks amazing compared with where I started. After so
+many blank-world tests and broken materials, I can now fly through a recognizable,
+textured map. Buildings, paving, railings, windows and the sky are visible
+together. This is a huge milestone for getting the Xbox DLC running on PC.
+
+![Canals rendering in the latest in-game test, with remaining pink artifacts](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-06-canals-milestone.png)
+
+I recorded a [Canals flythrough](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/videos/2026-10-06-canals-flythrough.mp4) to show
+the progress across the map, rather than just one good-looking angle.
+
+There are still pink lighting-looking patches in places, including the paving
+and parts of the buildings in this screenshot. I haven't confirmed their cause
+yet, so I'm keeping them on the remaining rendering list rather than calling
+them a solved lightmap or material issue. The minimap is also still black in
+this test.
+
+Visually, this feels much closer to the map I wanted to see. It isn't a claim
+that every asset is converted or that Xbox zone loading is finished: the remaining
+lighting artifacts, asset fallbacks and conversion omissions still need checking,
+along with stability across gameplay, unloading and other maps. But I finally
+have a flythrough worth showing, and a much better baseline for the last visual
+problems.
