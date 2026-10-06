@@ -1,6 +1,6 @@
 # Commands
 
-Project: Consolation includes a small set of utility and gameplay-support commands that are useful for advanced users and modders.
+Project: Consolation includes a small set of utility and debugging commands that are useful for advanced users, modders, and troubleshooting.
 
 ## Commands
 
@@ -10,10 +10,35 @@ Project: Consolation includes a small set of utility and gameplay-support comman
 | `dvarDump [filename]` | Prints all registered dvars to the console and can optionally write them to a text file under the `consolation` folder. | `dvarDump` `dvarDump dvars` |
 | `commandDump [filename]` | Prints all registered command names to the console and can optionally write them to a text file under the `consolation` folder. | `commandDump` `commandDump commands` |
 | `listassetpool <poolnumber> [filter]` | Lists assets from the selected asset pool and can optionally filter the output by text. | `listassetpool 0` `listassetpool 13 weapon` |
+| `origin [0|1]` | Debug builds only. Toggles a twice-per-second origin and velocity status line in the internal game console; an explicit value enables or disables it. | `origin` `origin 1` `origin 0` |
+| `cslMenuRoute <options\|host\|join\|online\|main>` | Native Consolation main-menu handoff to an existing QoS Scaleform screen. `main` returns to the root. Does not provide online service emulation. | `cslMenuRoute options` |
+| `openmenu <name>` | Opens a parsed disk menu when available, otherwise uses native asset lookup. | `openmenu csl_main` |
+| `reloadMenus` | Rescans disk definitions. Refuses to replace menus still in the native open stack. | `reloadMenus` |
 
 ## Notes
 
 - If you provide a filename to `dvarDump` or `commandDump`, `.txt` is added automatically if needed.
 - `commandDump` is still rough and may produce mangled or incomplete results in some cases.
 - `listassetpool` can also be run without arguments to print the available pool numbers and asset type names.
-- These commands are intended for normal tooling and content inspection, not for internal debug-only tests.
+
+## Native Main Menu
+
+Development implementation; these menu changes require the matching client source and a rebuild. They have not yet been validated in game.
+
+`consolation/menu/ui_mp/main.menu` defines the SM2-inspired frontend: six horizontal navigation tabs, three large play cards, a right-aligned `logo_csl.png` at 65% opacity, dark panels, red selection accents, and a help line. A fullscreen `black.png` item at 35% opacity dims the original background video without covering it opaquely. The native focus/action/dialog pattern follows the [COD4 Mod Tools main menu](https://github.com/promod/CoD4-Mod-Tools/blob/master/raw/ui_mp/main.menu); the layout is original, with expanded definitions rather than copied macros. Syntax references: [OpenAssetTools](https://openassettools.dev/asset/menu/structure.html) and [Quake III menu guide](https://icculus.org/~phaethon/q3tamenu/q3tamenu-1.html).
+
+The client opens `csl_main` when the stock native `main` host is active and Scaleform reports `mpmainmenu`. The stock host remains underneath for compatibility with existing submenus. Scaleform is suppressed while the custom root is active and its previous setting is restored on handoff. The native frontend transition also resets root reopening on return, instead of relying only on a stale ActionScript screen value. Options and the System Link create/join screens still use their original Scaleform implementations; the lobby is not replaced. If a handoff fails, `cslMenuRoute main` resets it.
+
+Cards cycle through `consolation/images/preview_mp_*.png` and `preview_sp_*.png` every six seconds. `reloadMenus` clears the preview list once the custom menus are closed. The current campaign previews temporarily reuse DLC multiplayer artwork; they are not campaign screenshots. Missing previews leave the card panel visible, never a null material draw. Escape opens quit confirmation at the root; the footer uses white key names and gray action labels.
+
+Quit and switching to single player require confirmation; Escape cancels a dialog. The native decoration flag prevents the logo, background and help text from taking button focus. PNG materials are private copies using the engine's 2D pipeline, uploaded lazily once the renderer is available. Root braces are supported, but preprocessing and expression compilation are still not implemented.
+
+Windows LIVE and Guide retain their original service requirements. In offline mode these entries do not create an online service or a replacement Guide. Mouse/keyboard navigation, submenu return, display scaling, and LIVE sign-in behavior require in-game verification after rebuilding the client.
+
+## Launch Commands
+
+Commands passed to `JB_Launcher_s.exe` with either a `+` or `-` prefix are forwarded to the multiplayer engine command buffer. Launcher-only switches such as `-multiplayer` and `-offline` are consumed by Consolation instead of being submitted as game commands.
+
+```text
+JB_Launcher_s.exe -multiplayer -offline -name mac-dev1 -seta com_maxfps 125 +devmap mp_barge
+```
