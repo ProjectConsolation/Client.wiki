@@ -1,5 +1,12 @@
 # Commands
 
+## Discord Rich Presence (development)
+
+`discordRpcStatus` reports the local connection and activity acknowledgement.
+See [Discord Rich Presence](Discord-Rich-Presence) for setup, saved dvars and
+the current validation status. This command requires the new source integration;
+it is not yet confirmed available in a published nightly.
+
 Project: Consolation includes a small set of utility and debugging commands that are useful for advanced users, modders, and troubleshooting.
 
 ## Commands

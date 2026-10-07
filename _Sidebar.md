@@ -5,6 +5,7 @@
   - [[Controller Support]]
   - [[Crash Debugging]]
   - [[Console]]
+  - [[Discord Rich Presence]]
   - [[Commands]]
   - [[Patched Dvars]]
   - [[Patched Raw Input]]
