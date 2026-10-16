@@ -523,9 +523,9 @@ progress, not a finished map or release build.
 
 ![IW3 Shipment running in the QoS test client](images/2026-10-16-iw3-shipment-wip.png)
 
-<video title="p2p-iw3shipment" src="https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/videos/p2p-iw3shipment.mp4" controls="controls" preload="metadata" width="960">
-  Your browser can't display the embedded clip. [Open p2p-iw3shipment](videos/p2p-iw3shipment.mp4).
-</video>
+### p2p-iw3shipment
+
+https://github.com/user-attachments/assets/7152308a-9fa3-4e9f-83e5-6ea80f2585d5
 
 [Download p2p-iw3shipment](videos/p2p-iw3shipment.mp4).
 
