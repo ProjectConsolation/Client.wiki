@@ -1,5 +1,31 @@
 # Bringing DLC to PC: Fastfile Devlog
 
+## October 16, 2026: Matchmaking and a Lot of Map-Porting Directions
+
+Over the past few days I've been working on Steam matchmaking, alongside the
+usual upkeep and improvements. Matchmaking took a lot longer than I expected
+and involved much more work than I thought I'd need to do. It has been a real
+learning curve, but seeing peer-to-peer connections work without Games for
+Windows LIVE has made the effort worthwhile.
+
+The bigger project now is porting maps, and my focus is a little all over the
+place. I'm currently looking at three directions: IW3 maps into Quantum of
+Solace, the Xbox 360 QoS DLC maps into the PC version, and maps from *007
+Legends* into QoS. IW3 is especially exciting because it could open the door to
+making original 007-style maps as well as bringing over Call of Duty 4 maps.
+
+Here's an early IW3 Shipment test running through the porting work. The footage
+also shows peer-to-peer connections working without GFWL; it is a work in
+progress, not a finished map or release build.
+
+![IW3 Shipment running in the QoS test client](images/2026-10-16-iw3-shipment-wip.png)
+
+[Watch the IW3 Shipment peer-to-peer test footage](videos/2026-10-11-iw3-peer-to-peer.mp4).
+
+I'm sharing these as work-in-progress glimpses, not release promises. There is
+no release date planned for any of these map ports, and there is still a lot to
+figure out before they are ready for other players.
+
 First, a bit of context: I'm running the game through an emulation layer in an
 ARM Windows virtual machine on a MacBook. Performance is horrible, which makes
 development a bit harder to do reliably, especially when I need to get into a
