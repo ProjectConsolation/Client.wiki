@@ -523,9 +523,11 @@ progress, not a finished map or release build.
 
 ![IW3 Shipment running in the QoS test client](images/2026-10-16-iw3-shipment-wip.png)
 
-https://github.com/user-attachments/assets/7cadf4f0-d975-4a43-96e3-7530a7c674ee
+<video title="p2p-iw3shipment" src="https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/videos/p2p-iw3shipment.mp4" controls="controls" preload="metadata" width="960">
+  Your browser can't display the embedded clip. [Open p2p-iw3shipment](videos/p2p-iw3shipment.mp4).
+</video>
 
-[Download the original IW3 Shipment peer-to-peer test footage](videos/2026-10-11-iw3-peer-to-peer.mp4).
+[Download p2p-iw3shipment](videos/p2p-iw3shipment.mp4).
 
 I'm sharing these as work-in-progress glimpses, not release promises. There is
 no release date planned for any of these map ports, and there is still a lot to
