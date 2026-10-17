@@ -532,3 +532,12 @@ https://github.com/user-attachments/assets/7152308a-9fa3-4e9f-83e5-6ea80f2585d5
 I'm sharing these as work-in-progress glimpses, not release promises. There is
 no release date planned for any of these map ports, and there is still a lot to
 figure out before they are ready for other players.
+
+## October 17, 2026: Ice Hotel Work in Progress
+
+Another look at my ongoing 007 Legends Ice Hotel port running in QoS. More of
+the interior is coming together, but lighting, materials, and remaining geometry
+issues still need work. This is a work-in-progress test, with no release date
+planned.
+
+![The Ice Hotel interior running in QoS during an October 17 work-in-progress test](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-17-icehotel-interior-wip.png)
