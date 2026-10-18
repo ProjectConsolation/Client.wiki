@@ -541,3 +541,28 @@ issues still need work. This is a work-in-progress test, with no release date
 planned.
 
 ![The Ice Hotel interior running in QoS during an October 17 work-in-progress test](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-17-icehotel-interior-wip.png)
+
+## October 18, 2026: A Big Step Forward for the DLC Maps
+
+Yesterday, Mo ([michaeloliverx on GitHub](https://github.com/michaeloliverx))
+sent me these screenshots from his work expanding OpenAssetTools (OAT) support.
+He has managed a nearly full conversion of the QoS DLC maps, which is a huge
+step forward.
+
+For now, I'm putting my own DLC conversion work on hold. There's no need for
+me to reinvent the wheel, and Mo is happy to supply what I need to continue.
+The really great part is that I can learn a lot from his code: seeing how he
+handles these formats will help me understand the things I've been working
+through myself.
+
+These screenshots are from Mo's conversion work, not my own converter:
+
+![DLC conversion progress shared by Mo: industrial interior](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-18-mo-oat-dlc-01.png)
+
+![DLC conversion progress shared by Mo: Canals](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-18-mo-oat-dlc-02.png)
+
+![DLC conversion progress shared by Mo: warehouse yard](https://raw.githubusercontent.com/wiki/ProjectConsolation/Client/images/2026-10-18-mo-oat-dlc-03.png)
+
+My focus now remains on IW3 → QoS and 007 Legends → QoS, while using what I
+learn from Mo's OAT work to improve my understanding and those conversion
+pipelines. This is still work in progress, with no release date planned.
